@@ -5,8 +5,8 @@
 - [Resource Group id Examples](#resource-group-id-examples)
 - [Location (region) examples](#location-region-examples)
 - [Microsoft.App/containerApps](#microsoftappcontainerapps)
-- [Microsoft.Automation](#microsoftautomation)
 - [Microsoft.CognitiveServices](#microsoftcognitiveservices)
+- [Microsoft.Automation](#microsoftautomation)
 - [Microsoft.Compute/virtualMachines](#microsoftcomputevirtualmachines)
 - [Microsoft.Compute/virtualMachineScaleSets](#microsoftcomputevirtualmachinescalesets)
 - [Microsoft.ContainerInstance/containerGroups](#microsoftcontainerinstancecontainergroups)
@@ -178,19 +178,32 @@
                 },
                 {
                     "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
+                        {
+                            "field": "type",
+                            "in": [
+                                "Microsoft.Network/virtualNetworks",
+                                "Microsoft.Network/virtualNetworks/subnets",
+                                "Microsoft.Network/networkInterfaces",
+                                "Microsoft.Network/networkSecurityGroups",
+                                "Microsoft.Network/networkSecurityGroups/securityRules",
+                                "Microsoft.Network/privateDnsZones",
+                                "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+                                "Microsoft.Network/privateEndpoints",
+                                "Microsoft.Network/routeTables"
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/publicIPAddresses" },
+                                { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/loadBalancers" },
+                                { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        }
                     ]
                 }
             ]
@@ -308,23 +321,6 @@
                 {
                     "field": "type",
                     "contains": "Microsoft.Storage/storageAccounts"
-                },
-                {
-                    "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
-                    ]
                 }
             ]
         }
@@ -426,23 +422,6 @@
                 {
                     "field": "type",
                     "contains": "Microsoft.Storage/storageAccounts"
-                },
-                {
-                    "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
-                    ]
                 }
             ]
         }
@@ -591,19 +570,32 @@
                 },
                 {
                     "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
+                        {
+                            "field": "type",
+                            "in": [
+                                "Microsoft.Network/virtualNetworks",
+                                "Microsoft.Network/virtualNetworks/subnets",
+                                "Microsoft.Network/networkInterfaces",
+                                "Microsoft.Network/networkSecurityGroups",
+                                "Microsoft.Network/networkSecurityGroups/securityRules",
+                                "Microsoft.Network/privateDnsZones",
+                                "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+                                "Microsoft.Network/privateEndpoints",
+                                "Microsoft.Network/routeTables"
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/publicIPAddresses" },
+                                { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/loadBalancers" },
+                                { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        }
                     ]
                 }
             ]
@@ -979,19 +971,32 @@
                 },
                 {
                     "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
+                        {
+                            "field": "type",
+                            "in": [
+                                "Microsoft.Network/virtualNetworks",
+                                "Microsoft.Network/virtualNetworks/subnets",
+                                "Microsoft.Network/networkInterfaces",
+                                "Microsoft.Network/networkSecurityGroups",
+                                "Microsoft.Network/networkSecurityGroups/securityRules",
+                                "Microsoft.Network/privateDnsZones",
+                                "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+                                "Microsoft.Network/privateEndpoints",
+                                "Microsoft.Network/routeTables"
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/publicIPAddresses" },
+                                { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/loadBalancers" },
+                                { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        }
                     ]
                 },
                 {
@@ -1098,19 +1103,32 @@
                 },
                 {
                     "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
+                        {
+                            "field": "type",
+                            "in": [
+                                "Microsoft.Network/virtualNetworks",
+                                "Microsoft.Network/virtualNetworks/subnets",
+                                "Microsoft.Network/networkInterfaces",
+                                "Microsoft.Network/networkSecurityGroups",
+                                "Microsoft.Network/networkSecurityGroups/securityRules",
+                                "Microsoft.Network/privateDnsZones",
+                                "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+                                "Microsoft.Network/privateEndpoints",
+                                "Microsoft.Network/routeTables"
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/publicIPAddresses" },
+                                { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/loadBalancers" },
+                                { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        }
                     ]
                 }
             ]
@@ -1164,23 +1182,6 @@
                             "field": "location",
                             "notEquals": "global"
                         }
-                    ]
-                },
-                {
-                    "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
                     ]
                 }
             ]
@@ -1330,23 +1331,6 @@
                 {
                     "field": "type",
                     "contains": "Microsoft.Storage/storageAccounts"
-                },
-                {
-                    "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
-                    ]
                 }
             ]
         }
@@ -1477,23 +1461,6 @@
                             "notEquals": "global"
                         }
                     ]
-                },
-                {
-                    "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
-                    ]
                 }
             ]
         }
@@ -1542,23 +1509,6 @@
                             "field": "location",
                             "notEquals": "global"
                         }
-                    ]
-                },
-                {
-                    "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
                     ]
                 }
             ]
@@ -1625,23 +1575,6 @@
                 {
                     "field": "type",
                     "contains": "Microsoft.EventGrid"
-                },
-                {
-                    "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
-                    ]
                 }
             ]
         }
@@ -1699,23 +1632,6 @@
                 {
                     "field": "type",
                     "contains": "Microsoft.EventGrid"
-                },
-                {
-                    "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
-                    ]
                 }
             ]
         }
@@ -1785,23 +1701,6 @@
                 {
                     "field": "type",
                     "contains": "Microsoft.EventHub"
-                },
-                {
-                    "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
-                    ]
                 }
             ]
         }
@@ -1926,23 +1825,6 @@
                 {
                     "field": "type",
                     "contains": "Microsoft.Monitor"
-                },
-                {
-                    "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
-                    ]
                 }
             ]
         }
@@ -1991,19 +1873,32 @@
                 },
                 {
                     "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
+                        {
+                            "field": "type",
+                            "in": [
+                                "Microsoft.Network/virtualNetworks",
+                                "Microsoft.Network/virtualNetworks/subnets",
+                                "Microsoft.Network/networkInterfaces",
+                                "Microsoft.Network/networkSecurityGroups",
+                                "Microsoft.Network/networkSecurityGroups/securityRules",
+                                "Microsoft.Network/privateDnsZones",
+                                "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+                                "Microsoft.Network/privateEndpoints",
+                                "Microsoft.Network/routeTables"
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/publicIPAddresses" },
+                                { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/loadBalancers" },
+                                { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        }
                     ]
                 }
             ]
@@ -2063,23 +1958,6 @@
                 {
                     "field": "type",
                     "contains": "Microsoft.Storage/storageAccounts"
-                },
-                {
-                    "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
-                    ]
                 }
             ]
         }
@@ -2171,23 +2049,6 @@
                             ]
                         }
                     ]
-                },
-                {
-                    "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
-                    ]
                 }
             ]
         }
@@ -2264,19 +2125,32 @@
                 },
                 {
                     "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
+                        {
+                            "field": "type",
+                            "in": [
+                                "Microsoft.Network/virtualNetworks",
+                                "Microsoft.Network/virtualNetworks/subnets",
+                                "Microsoft.Network/networkInterfaces",
+                                "Microsoft.Network/networkSecurityGroups",
+                                "Microsoft.Network/networkSecurityGroups/securityRules",
+                                "Microsoft.Network/privateDnsZones",
+                                "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+                                "Microsoft.Network/privateEndpoints",
+                                "Microsoft.Network/routeTables"
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/publicIPAddresses" },
+                                { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/loadBalancers" },
+                                { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        }
                     ]
                 }
             ]
@@ -2402,19 +2276,32 @@
                 },
                 {
                     "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
+                        {
+                            "field": "type",
+                            "in": [
+                                "Microsoft.Network/virtualNetworks",
+                                "Microsoft.Network/virtualNetworks/subnets",
+                                "Microsoft.Network/networkInterfaces",
+                                "Microsoft.Network/networkSecurityGroups",
+                                "Microsoft.Network/networkSecurityGroups/securityRules",
+                                "Microsoft.Network/privateDnsZones",
+                                "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+                                "Microsoft.Network/privateEndpoints",
+                                "Microsoft.Network/routeTables"
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/publicIPAddresses" },
+                                { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/loadBalancers" },
+                                { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        }
                     ]
                 }
             ]
@@ -2530,19 +2417,32 @@
                 },
                 {
                     "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
+                        {
+                            "field": "type",
+                            "in": [
+                                "Microsoft.Network/virtualNetworks",
+                                "Microsoft.Network/virtualNetworks/subnets",
+                                "Microsoft.Network/networkInterfaces",
+                                "Microsoft.Network/networkSecurityGroups",
+                                "Microsoft.Network/networkSecurityGroups/securityRules",
+                                "Microsoft.Network/privateDnsZones",
+                                "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+                                "Microsoft.Network/privateEndpoints",
+                                "Microsoft.Network/routeTables"
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/publicIPAddresses" },
+                                { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/loadBalancers" },
+                                { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        }
                     ]
                 }
             ]
@@ -2613,19 +2513,32 @@
                 },
                 {
                     "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
+                        {
+                            "field": "type",
+                            "in": [
+                                "Microsoft.Network/virtualNetworks",
+                                "Microsoft.Network/virtualNetworks/subnets",
+                                "Microsoft.Network/networkInterfaces",
+                                "Microsoft.Network/networkSecurityGroups",
+                                "Microsoft.Network/networkSecurityGroups/securityRules",
+                                "Microsoft.Network/privateDnsZones",
+                                "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+                                "Microsoft.Network/privateEndpoints",
+                                "Microsoft.Network/routeTables"
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/publicIPAddresses" },
+                                { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/loadBalancers" },
+                                { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        }
                     ]
                 }
             ]
@@ -2736,19 +2649,32 @@
                 },
                 {
                     "anyOf": [
-                        { "field": "type", "in": [
-                            "Microsoft.Network/virtualNetworks",
-                            "Microsoft.Network/virtualNetworks/subnets",
-                            "Microsoft.Network/networkInterfaces",
-                            "Microsoft.Network/networkSecurityGroups",
-                            "Microsoft.Network/networkSecurityGroups/securityRules",
-                            "Microsoft.Network/privateDnsZones",
-                            "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-                            "Microsoft.Network/privateEndpoints",
-                            "Microsoft.Network/routeTables"
-                        ]},
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/publicIPAddresses" }, { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }] },
-                        { "allOf": [{ "field": "type", "equals": "Microsoft.Network/loadBalancers" }, { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }] }
+                        {
+                            "field": "type",
+                            "in": [
+                                "Microsoft.Network/virtualNetworks",
+                                "Microsoft.Network/virtualNetworks/subnets",
+                                "Microsoft.Network/networkInterfaces",
+                                "Microsoft.Network/networkSecurityGroups",
+                                "Microsoft.Network/networkSecurityGroups/securityRules",
+                                "Microsoft.Network/privateDnsZones",
+                                "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+                                "Microsoft.Network/privateEndpoints",
+                                "Microsoft.Network/routeTables"
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/publicIPAddresses" },
+                                { "field": "Microsoft.Network/publicIPAddresses/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        },
+                        {
+                            "allOf": [
+                                { "field": "type", "equals": "Microsoft.Network/loadBalancers" },
+                                { "field": "Microsoft.Network/loadBalancers/sku.name", "in": ["Basic","Standard"] }
+                            ]
+                        }
                     ]
                 }
             ]
