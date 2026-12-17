@@ -474,6 +474,242 @@
     }
 }
 ```
+
+### Sample for a Foundry deployment
+
+```json
+{
+    "if": {
+        "not": {
+            "anyOf": [
+                {
+                    "allOf": [
+                        {
+                            "field": "type",
+                            "equals": "Microsoft.CognitiveServices/accounts"
+                        },
+                        {
+                            "field": "kind",
+                            "equals": "AIServices"
+                        },
+                        {
+                            "field": "name",
+                            "equals": "[concat('Foundry',resourcegroup().tags.LabInstance)]"
+                        },
+                        {
+                            "field": "Microsoft.CognitiveServices/accounts/sku.name",
+                            "equals": "S0"
+                        },
+                        {
+                            "anyOf": [
+                                {
+                                    "field": "id",
+                                    "contains": "/resourceGroups/RG1/"
+                                },
+                                {
+                                    "field": "id",
+                                    "contains": "[concat('/resourceGroups/RG1',resourcegroup().tags.LODManaged,resourcegroup().tags.LabInstance,'/')]"
+                                }
+                            ]
+                        },
+                        {
+                            "field": "location",
+                            "notEquals": "global"
+                        }
+                    ]
+                },
+                {
+                    "allOf": [
+                        {
+                            "field": "type",
+                            "equals": "Microsoft.CognitiveServices/accounts/projects"
+                        },
+                        {
+                            "field": "name",
+                            "equals": "[concat('Project',resourcegroup().tags.LabInstance)]"
+                        },
+                        {
+                            "anyOf": [
+                                {
+                                    "field": "id",
+                                    "contains": "/resourceGroups/RG1/"
+                                },
+                                {
+                                    "field": "id",
+                                    "contains": "[concat('/resourceGroups/RG1',resourcegroup().tags.LODManaged,resourcegroup().tags.LabInstance,'/')]"
+                                }
+                            ]
+                        },
+                        {
+                            "field": "location",
+                            "notEquals": "global"
+                        }
+                    ]
+                },
+                {
+                    "allOf": [
+                        {
+                            "field": "type",
+                            "equals": "Microsoft.CognitiveServices/accounts/deployments"
+                        },
+                        {
+                            "field": "name",
+                            "equals": "[concat('AzureAI-Deployment',resourcegroup().tags.LabInstance)]"
+                        },
+                        {
+                            "anyOf": [
+                                {
+                                    "field": "id",
+                                    "contains": "/resourceGroups/RG1/"
+                                },
+                                {
+                                    "field": "id",
+                                    "contains": "[concat('/resourceGroups/RG1',resourcegroup().tags.LODManaged,resourcegroup().tags.LabInstance,'/')]"
+                                }
+                            ]
+                        },
+                        {
+                            "field": "Microsoft.CognitiveServices/accounts/deployments/model.name",
+                            "equals": "gpt-5.4-mini"
+                        },
+                        {
+                            "field": "Microsoft.CognitiveServices/accounts/deployments/sku.name",
+                            "equals": "GlobalStandard"
+                        },
+                        {
+                            "field": "Microsoft.CognitiveServices/accounts/deployments/sku.capacity",
+                            "lessOrEquals": 300
+                        }
+                    ]
+                },
+                {
+                    "allOf": [
+                        {
+                            "field": "type",
+                            "equals": "Microsoft.CognitiveServices/accounts/projects/connections"
+                        },
+                        {
+                            "field": "name",
+                            "contains": "appinsights"
+                        },
+                        {
+                            "field": "Microsoft.CognitiveServices/accounts/projects/connections/category",
+                            "equals": "AppInsights"
+                        },
+                        {
+                            "field": "Microsoft.CognitiveServices/accounts/projects/connections/target",
+                            "contains": "[concat('/providers/Microsoft.Insights/components/appi-foundry',resourcegroup().tags.LabInstance)]"
+                        },
+                        {
+                            "field": "id",
+                            "contains": "[concat('/accounts/Foundry',resourcegroup().tags.LabInstance,'/projects/Project',resourcegroup().tags.LabInstance,'/connections/')]"
+                        },
+                        {
+                            "anyOf": [
+                                {
+                                    "field": "id",
+                                    "contains": "/resourceGroups/RG1/"
+                                },
+                                {
+                                    "field": "id",
+                                    "contains": "[concat('/resourceGroups/RG1',resourcegroup().tags.LODManaged,resourcegroup().tags.LabInstance,'/')]"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "allOf": [
+                        {
+                            "field": "type",
+                            "equals": "Microsoft.Authorization/roleAssignments"
+                        },
+                        {
+                            "field": "Microsoft.Authorization/roleAssignments/roleDefinitionId",
+                            "contains": "/providers/Microsoft.Authorization/roleDefinitions/3913510d-42f4-4e42-8a64-420c390055eb"
+                        },
+                        {
+                            "field": "id",
+                            "contains": "[concat('/providers/Microsoft.Insights/components/appi-foundry',resourcegroup().tags.LabInstance)]"
+                        },
+                        {
+                            "anyOf": [
+                                {
+                                    "field": "id",
+                                    "contains": "/resourceGroups/RG1/"
+                                },
+                                {
+                                    "field": "id",
+                                    "contains": "[concat('/resourceGroups/RG1',resourcegroup().tags.LODManaged,resourcegroup().tags.LabInstance,'/')]"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "allOf": [
+                        {
+                            "field": "type",
+                            "equals": "Microsoft.OperationalInsights/workspaces"
+                        },
+                        {
+                            "field": "name",
+                            "contains": "[concat('log-foundry',resourcegroup().tags.LabInstance)]"
+                        },
+                        {
+                            "anyOf": [
+                                {
+                                    "field": "id",
+                                    "contains": "/resourceGroups/RG1/"
+                                },
+                                {
+                                    "field": "id",
+                                    "contains": "[concat('/resourceGroups/RG1',resourcegroup().tags.LODManaged,resourcegroup().tags.LabInstance,'/')]"
+                                }
+                            ]
+                        },
+                        {
+                            "field": "location",
+                            "notEquals": "global"
+                        }
+                    ]
+                },
+                {
+                    "allOf": [
+                        {
+                            "field": "type",
+                            "equals": "Microsoft.Insights/components"
+                        },
+                        {
+                            "field": "name",
+                            "contains": "[concat('appi-foundry',resourcegroup().tags.LabInstance)]"
+                        },
+                        {
+                            "anyOf": [
+                                {
+                                    "field": "id",
+                                    "contains": "/resourceGroups/RG1/"
+                                },
+                                {
+                                    "field": "id",
+                                    "contains": "[concat('/resourceGroups/RG1',resourcegroup().tags.LODManaged,resourcegroup().tags.LabInstance,'/')]"
+                                }
+                            ]
+                        },
+                        {
+                            "field": "location",
+                            "notEquals": "global"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "then": {
+        "effect": "deny"
+    }
+}
+```
 ---
 [Back to TOC:](#table-of-contents)
 <br><br>
